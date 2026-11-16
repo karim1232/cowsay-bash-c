@@ -1,0 +1,10 @@
+# Sujet du prof
+Projet Cowsay.pdf
+
+# Fichiers compilés
+newCow
+reading_cow
+tamagoshi_cow
+wildcow
+*.o
+*.out
