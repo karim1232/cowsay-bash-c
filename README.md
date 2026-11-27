@@ -1,6 +1,6 @@
-# Cowsay en Bash et en C
+# Cowsay in Bash and C
 
-Projet autour de [`cowsay`](https://en.wikipedia.org/wiki/Cowsay), le programme qui affiche une vache qui parle dans le terminal :
+A project built around [`cowsay`](https://en.wikipedia.org/wiki/Cowsay), the program that prints a talking cow in the terminal:
 
 ```
  ______
@@ -13,21 +13,21 @@ Projet autour de [`cowsay`](https://en.wikipedia.org/wiki/Cowsay), le programme 
                 ||     ||
 ```
 
-Il y a deux parties : d'abord des scripts Bash qui font compter et calculer la vache, puis une réécriture en C avec des animations et un mini-jeu.
+It has two parts: first, Bash scripts that make the cow count and do math, then a rewrite in C with animations and a small game.
 
-## Partie 1 : scripts Bash
+## Part 1: Bash scripts
 
-Ici la vache sert d'écran : chaque script lui fait dire des nombres un par un avec `cowsay`, à raison d'un par seconde.
+Here the cow is the display: each script makes it say numbers one by one with `cowsay`, one per second.
 
-| Script | Ce que dit la vache |
+| Script | What the cow says |
 |---|---|
-| `cow_kindergarten.sh` | compte de 1 à 10 |
-| `cow_primaryschool.sh n` | compte de 1 à n |
-| `cow_highschool.sh n` | les carrés 1, 4, 9… jusqu'à n² |
-| `cow_college.sh n` | la suite de Fibonacci jusqu'à n |
-| `cow_universit.sh n` | les nombres premiers inférieurs à n |
-| `smart_cow.sh "12+7"` | fait le calcul (`+ - * /`) et affiche le résultat à la place des yeux |
-| `crazy_cow.sh min max` | DevineCow : trouver un nombre aléatoire en 5 essais, la vache répond « trop petit » ou « trop grand » |
+| `cow_kindergarten.sh` | counts from 1 to 10 |
+| `cow_primaryschool.sh n` | counts from 1 to n |
+| `cow_highschool.sh n` | the squares 1, 4, 9… up to n² |
+| `cow_college.sh n` | the Fibonacci sequence up to n |
+| `cow_universit.sh n` | the prime numbers below n |
+| `smart_cow.sh "12+7"` | does the calculation (`+ - * /`) and shows the result in place of the eyes |
+| `crazy_cow.sh min max` | DevineCow: guess a random number in 5 tries, the cow answers "too low" or "too high" |
 
 ```bash
 sudo apt install cowsay
@@ -36,14 +36,14 @@ chmod +x *.sh
 ./crazy_cow.sh 1 100
 ```
 
-## Partie 2 : programmes en C
+## Part 2: C programs
 
-| Programme | Description |
+| Program | Description |
 |---|---|
-| `newCow.c` | cowsay réécrit en C. On peut changer les yeux (`-e`), la langue (`-T`), l'humeur (`-b` borg, `-d` morte, `-g` cupide, `-s` défoncée, `-t` fatiguée, `-w` surprise, `-y` jeune), la longueur de la queue (`-L n`), et afficher un troupeau de n vaches, 5 par ligne (`-n n`) |
-| `wildcow.c` | animation : une vache traverse l'écran pour rejoindre une autre vache, en déplaçant le curseur avec des codes ANSI |
-| `reading_cow.c` | la vache lit un fichier lettre par lettre : le texte se remplit dans sa bulle et la lettre en cours est dans sa bouche |
-| `tamagoshi_cow.c` | un tamagotchi : il faut nourrir la vache pour qu'elle survive. Sa forme (fitness) doit rester entre 4 et 6, la digestion et les récoltes sont aléatoires, et le score est le temps de survie |
+| `newCow.c` | cowsay rewritten in C. You can change the eyes (`-e`), the tongue (`-T`), the mood (`-b` borg, `-d` dead, `-g` greedy, `-s` stoned, `-t` tired, `-w` wired, `-y` young), the tail length (`-L n`), and print a herd of n cows, 5 per row (`-n n`) |
+| `wildcow.c` | animation: a cow walks across the screen to join another cow, moving the cursor with ANSI codes |
+| `reading_cow.c` | the cow reads a file letter by letter: the text fills its speech bubble and the current letter is in its mouth |
+| `tamagoshi_cow.c` | a tamagotchi: you have to feed the cow to keep it alive. Its fitness must stay between 4 and 6, digestion and harvests are random, and the score is how long it survives |
 
 ```bash
 gcc newCow.c -o newCow && ./newCow -n 7
@@ -52,11 +52,13 @@ gcc reading_cow.c -o reading_cow && ./reading_cow texte.txt
 gcc tamagoshi_cow.c -o tamagoshi_cow && ./tamagoshi_cow
 ```
 
-## Ce que j'ai pratiqué
+The programs' messages are in French.
 
-- En Bash : arguments et leur validation, boucles, fonctions, calcul avec `expr` et `bc`, traitement de texte avec `sed` et `cut`, `$RANDOM`
-- En C : `argc/argv`, chaînes de caractères, conversion sûre avec `strtol`, lecture de fichiers, codes d'échappement ANSI, automate à états, nombres aléatoires
+## What I practiced
 
-## Auteur
+- Bash: arguments and their validation, loops, functions, arithmetic with `expr` and `bc`, text processing with `sed` and `cut`, `$RANDOM`
+- C: `argc/argv`, strings, safe conversion with `strtol`, file reading, ANSI escape codes, state machine, random numbers
+
+## Author
 
 Karim Glelah
